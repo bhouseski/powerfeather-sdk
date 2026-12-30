@@ -49,13 +49,11 @@ namespace PowerFeather
             return true;
         }
 
-        // Adopt an existing ESP-IDF I2C master bus (ESPHome assigns the first bus to I2C_NUM_0)
-        if ((i2c_master_get_bus_handle(_port, &_bus) == ESP_OK ||
-             i2c_master_get_bus_handle(I2C_NUM_0, &_bus) == ESP_OK) &&
-            _bus != nullptr)
+        // Adopt an existing ESP-IDF I2C master bus on _port if already initialized
+        if (i2c_master_get_bus_handle(_port, &_bus) == ESP_OK && _bus != nullptr)
         {
             _ownsBus = false;
-            ESP_LOGD(TAG, "Adopted existing I2C master bus.");
+            ESP_LOGD(TAG, "Adopted existing I2C master bus on port: %d.", static_cast<int>(_port));
             return true;
         }
 
